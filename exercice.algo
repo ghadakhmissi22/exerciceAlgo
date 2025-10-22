@@ -1,0 +1,39 @@
+Algorithme CompterPhrase
+    Déclarer longueur, nbMots, nbVoyelles : entier
+    Déclarer c : caractère
+    Déclarer phraseTerminee : booléen
+
+    longueur := 0
+    nbMots := 0
+    nbVoyelles := 0
+    phraseTerminee := FAUX
+
+    Écrire "Entrez une phrase terminée par un point :"
+
+    Tant que phraseTerminee = FAUX Faire
+        Lire c  // lire un caractère
+        longueur := longueur + 1
+
+        // Vérifier si c'est une voyelle
+        Si c = 'a' ou c = 'e' ou c = 'i' ou c = 'o' ou c = 'u' ou c = 'A' ou c = 'E' ou c = 'I' ou c = 'O' ou c = 'U' Alors
+            nbVoyelles := nbVoyelles + 1
+        Fin Si
+
+        // Vérifier si c'est un espace pour compter un mot
+        Si c = ' ' Alors
+            nbMots := nbMots + 1
+        Fin Si
+
+        // Vérifier si c'est le point final
+        Si c = '.' Alors
+            phraseTerminee := VRAI
+            // Ajouter 1 mot supplémentaire si la phrase ne se termine pas par un espace
+            nbMots := nbMots + 1
+        Fin Si
+    Fin Tant que
+
+    Écrire "Longueur de la phrase : ", longueur
+    Écrire "Nombre de mots : ", nbMots
+    Écrire "Nombre de voyelles : ", nbVoyelles
+
+Fin Algorithme
